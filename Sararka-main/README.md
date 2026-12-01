@@ -1,0 +1,88 @@
+# Сарыарқа Инжиниринг
+
+Корпоративный веб-сайт для инженерной компании. Разработан на стеке: Next.js 15, React 19, TypeScript, Tailwind CSS, Prisma ORM, PostgreSQL.
+
+## 🚀 Особенности
+
+- **Современный UI/UX**: Стеклянный морфизм (Glassmorphism), плавная анимация (Intersection Observer), градиенты
+- **Адаптивность**: Полностью адаптивный дизайн для мобильных устройств, планшетов и десктопов
+- **SEO Оптимизация**: Мета-теги, Open Graph, семантическая верстка
+- **Full-Stack Архитектура**: Next.js App Router (Client & Server Components)
+- **База данных**: PostgreSQL через Prisma ORM
+- **Админ-панель**: Защищенная JWT авторизацией панель управления (Dashboard, Проекты, Новости, Заявки, Пользователи)
+- **Безопасность**: Middleware защита роутов, хеширование паролей (bcryptjs), httpOnly cookies
+
+## 📋 Требования
+
+- Node.js 18.17+
+- PostgreSQL база данных
+
+## 🛠 Установка и запуск
+
+1. Клонируйте репозиторий (или откройте папку проекта):
+   ```bash
+   cd saryarka-engineering
+   ```
+
+2. Установите зависимости:
+   ```bash
+   npm install --legacy-peer-deps
+   ```
+
+3. Настройте переменные окружения:
+   Скопируйте файл `.env.example` в `.env` и укажите данные для подключения к вашей PostgreSQL базе данных:
+   ```
+   DATABASE_URL="postgresql://user:password@localhost:5432/saryarka_engineering"
+   JWT_SECRET="ваш-секретный-ключ-минимум-32-символа"
+   ```
+
+4. Инициализируйте базу данных и примените миграции:
+   ```bash
+   npx prisma generate
+   npx prisma db push
+   ```
+
+5. Заполните базу тестовыми данными (создаст админа, проекты, новости):
+   ```bash
+   npm run seed
+   # или npx tsx prisma/seed.ts
+   ```
+
+6. Запустите сервер разработки:
+   ```bash
+   npm run dev
+   ```
+
+7. Откройте в браузере:
+   - Публичный сайт: [http://localhost:3000](http://localhost:3000)
+   - Админ-панель: [http://localhost:3000/admin](http://localhost:3000/admin)
+
+## 🔐 Доступ к админ-панели (после сидирования БД)
+
+- **Email**: `admin@saryarka-eng.kz`
+- **Пароль**: `admin123`
+
+## 📁 Структура проекта
+
+- `/src/app` - Страницы и API роуты (Next.js App Router)
+  - `/(public)` - Публичные страницы сайта
+  - `/admin` - Страницы панели администратора
+  - `/api` - API endpoints
+- `/src/components` - React компоненты
+  - `/layout` - Header, Footer, AdminSidebar
+  - `/home` - Секции главной страницы
+  - `/ui` - Переиспользуемые UI элементы (анимации, счетчики)
+- `/src/lib` - Утилиты (prisma client, auth helpers, utils)
+- `/src/types` - TypeScript интерфейсы
+- `/prisma` - Схема БД и скрипт сидирования
+
+## 👨‍💻 Автор
+
+Проект разработан в рамках профессиональной практики студента IT-специальности.
+
+## 🌿 Процесс разработки (Git Workflow)
+
+В проекте используется **GitHub Flow** для профессиональной организации кода:
+1. **`main`** — главная ветка, содержит только стабильный (production) код. Никаких прямых коммитов.
+2. **Feature ветки** — для любой новой задачи создается ветка от `main`: `git checkout -b feature/название-задачи`.
+3. **Pull Requests** — все изменения сливаются в `main` только через создание Pull Request (PR) на GitHub.
